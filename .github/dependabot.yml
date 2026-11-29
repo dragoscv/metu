@@ -1,0 +1,27 @@
+# Automated dependency updates. One entry under `updates` per ecosystem.
+#
+# To add another ecosystem: copy a block, set `package-ecosystem` to one of
+#   npm, github-actions, docker, pip, cargo, gomod, gradle, pub, swift, terraform, bundler
+# and point `directory` at the folder that holds that ecosystem's manifest.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ['*']

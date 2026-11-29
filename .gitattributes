@@ -1,0 +1,37 @@
+# Pin line endings in the repository, not on each machine.
+#
+# `core.autocrlf=true` is the system default on Windows, so without this file a
+# checkout can write CRLF while the index holds LF, and tools that hash file
+# content (gates, generators) then disagree with each other.
+* text=auto eol=lf
+
+# Windows-only scripts must keep CRLF or cmd.exe/PowerShell misparse them.
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Shell scripts, Dockerfiles and cloud YAML must be LF or they fail on Linux
+# with "bad interpreter: /bin/bash^M" or a parse error.
+*.sh text eol=lf
+*.bash text eol=lf
+Dockerfile text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# Never let git touch the bytes of a binary asset.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary

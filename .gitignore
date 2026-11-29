@@ -90,3 +90,16 @@ build.log
 !.axiom/profiles/
 !.axiom/gate-profile.json
 !.axiom/axiom.json
+# --- Environment: never commit real values -----------------------------------
+.env.*
+!.env.example
+# --- Build output ------------------------------------------------------------
+target/
+.gradle/
+# --- Editor and OS -----------------------------------------------------------
+Thumbs.db
+desktop.ini
+*.swp
+# --- Logs and local scratch --------------------------------------------------
+.copilot-tmp/
+.scratch/
