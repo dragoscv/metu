@@ -1,0 +1,21 @@
+{
+  "$schema": "https://codwen.com/schemas/ledger.schema.json",
+  "version": 1,
+  "ledgers": [
+    {
+      "id": "metu",
+      "kind": "tracker",
+      "path": "docs/METU.ledger.jsonl",
+      "views": [
+        {
+          "format": "csv",
+          "path": "docs/METU.csv"
+        },
+        {
+          "format": "md",
+          "path": "docs/METU.md"
+        }
+      ]
+    }
+  ]
+}

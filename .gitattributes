@@ -35,3 +35,4 @@ Dockerfile text eol=lf
 *.ttf binary
 *.otf binary
 *.eot binary
+*.ledger.jsonl merge=union
