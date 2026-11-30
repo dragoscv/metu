@@ -12,7 +12,9 @@ function cliEntry() {
     const pkg = require.resolve('@codwen/standard/package.json');
     const bin = join(dirname(pkg), 'bin', 'codwen.mjs');
     if (existsSync(bin)) return bin;
-  } catch {}
+  } catch {
+    /* not installed locally; fall through to the global npm root */
+  }
   const npmRoot = spawnSync('npm', ['root', '-g'], { encoding: 'utf8' });
   if (npmRoot.status === 0) {
     const root = npmRoot.stdout.trim();
