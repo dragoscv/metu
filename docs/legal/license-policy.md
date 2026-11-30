@@ -2,9 +2,11 @@
 
 ## This project
 
-- **Posture:** <open source | proprietary | source-available>
-- **The project's license:** <SPDX id, e.g. MIT, Apache-2.0, UNLICENSED>
-- **Where the source lives / who may use it:** <one sentence>
+- **Posture:** open source
+- **The project's license:** MIT (see [`LICENSE`](../../LICENSE))
+- **Where the source lives / who may use it:** the source is public at
+  <https://github.com/dragoscv/metu>; anyone may use, modify and redistribute it
+  under the MIT terms.
 
 ## Dependency licenses
 

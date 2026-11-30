@@ -1,76 +1,162 @@
 {
   "$schema": "https://standard.codwen.com/schema/codwen.platform.json",
-  "$comment": "The product surface as structured facts. Delete the sections this project does not have - every field is optional and each facet reports only what it is missing. Run `codwen explain product.model` for the shape.",
+  "$comment": "The product surface as structured facts, derived from the repository on 2026-11-30. Surfaces: apps/web (Next.js 16 console, apps/web/src/app), apps/hub (Hono WebSocket gateway), apps/worker (Cloud Run), apps/mcp-server (MCP over stdio/HTTP), apps/vscode-ext, apps/browser-ext, apps/companion (Tauri 2 desktop) and apps/mobile (Expo). Public routes and the authentication gate come from apps/web/src/proxy.ts (its matcher allowlist) and apps/web/src/app/page.tsx (the landing page). The proxy denies by default - everything outside the public list (and the self-authenticating /api/* routes) requires a session, hence protectedGlob /** . Identity is from packages/auth/src/config.ts; workspace roles from the workspaceRole enum in packages/db/src/schema/workspace.ts (owner/admin/member). Domains are from docs/deployment.md and apps/browser-ext/manifest.json host_permissions. Stores are from .github/workflows/release-*.yml, apps/vscode-ext/package.json and apps/mobile/app.json. Every field is optional; run `codwen explain product.model` for the shape.",
   "surface": {
-    "public": ["/", "/pricing", "/docs", "/login"],
-    "private": ["/app/*", "/settings/*"],
-    "individual": ["/app/profile", "/app/sessions"],
-    "shared": ["/app/workspace/*"],
-    "classification": ["public", "internal", "personal"]
+    "public": ["/", "/sign-in", "/docs", "/download"],
+    "private": [
+      "/dashboard",
+      "/projects/*",
+      "/captures",
+      "/memory",
+      "/chat",
+      "/agents",
+      "/apps",
+      "/audit",
+      "/decisions",
+      "/devices",
+      "/focus",
+      "/goals",
+      "/help",
+      "/inbox",
+      "/insights",
+      "/integrations",
+      "/journal",
+      "/metu",
+      "/notifications",
+      "/onboarding",
+      "/people",
+      "/proposals",
+      "/restore",
+      "/resume",
+      "/review",
+      "/settings/*",
+      "/streaks",
+      "/tasks",
+      "/timeline",
+      "/about-me",
+      "/admin",
+      "/invite/*",
+      "/embed/*"
+    ],
+    "individual": [
+      "/dashboard",
+      "/projects/*",
+      "/memory",
+      "/captures",
+      "/focus",
+      "/goals",
+      "/journal",
+      "/timeline",
+      "/resume",
+      "/review",
+      "/streaks",
+      "/tasks",
+      "/decisions",
+      "/insights",
+      "/about-me",
+      "/settings/*"
+    ],
+    "shared": ["/people", "/integrations", "/apps", "/devices", "/audit", "/notifications"],
+    "classification": ["public", "internal", "personal", "shared"]
   },
   "identity": {
-    "methods": ["passkey", "password", "oidc"],
-    "providers": ["google", "github"],
-    "mfa": ["totp", "recovery-codes"],
-    "session": "httpOnly-cookie",
-    "recovery": "verified-email",
+    "methods": ["oauth"],
+    "providers": ["google"],
+    "mfa": [],
+    "session": "Auth.js v5 database session, httpOnly __Secure-authjs.session-token cookie, 30-day rolling, SameSite=Lax",
+    "recovery": null,
     "issuer": null
   },
   "roles": [
     {
       "key": "owner",
-      "label": "Owner",
+      "label": "Workspace owner",
       "screens": ["*"],
       "permissions": ["*"],
-      "enforcedBy": "server"
+      "enforcedBy": "server (workspace_member.role)"
+    },
+    {
+      "key": "admin",
+      "label": "Workspace admin",
+      "screens": ["/*"],
+      "permissions": ["read", "write", "invite", "manage-members"],
+      "enforcedBy": "server (workspace_member.role)"
     },
     {
       "key": "member",
-      "label": "Member",
-      "screens": ["/app/*"],
+      "label": "Workspace member",
+      "screens": ["/*"],
       "permissions": ["read", "write"],
-      "enforcedBy": "server"
-    },
-    {
-      "key": "viewer",
-      "label": "Viewer",
-      "screens": ["/app/*"],
-      "permissions": ["read"],
-      "enforcedBy": "server"
+      "enforcedBy": "server (workspace_member.role)"
     }
   ],
   "tenancy": {
     "model": "shared-schema",
-    "isolateBy": "organization_id",
+    "isolateBy": "workspace_id",
     "enforcedBy": ["app-query-helper"],
     "leakTest": null
   },
   "domains": [
     {
-      "host": "app.example.com",
+      "host": "app.metu.ro",
       "purpose": "console",
       "env": "prod",
       "canonical": true
     },
     {
-      "host": "api.example.com",
-      "purpose": "api",
-      "env": "prod",
-      "canonical": true
-    },
-    {
-      "host": "example.com",
+      "host": "metu.ro",
       "purpose": "marketing",
       "env": "prod",
-      "canonical": true,
-      "redirectFrom": ["www.example.com"]
+      "canonical": false
     }
   ],
-  "stores": [],
+  "stores": [
+    {
+      "surface": "chrome",
+      "store": "chrome-web-store",
+      "listing": "apps/browser-ext",
+      "id": null
+    },
+    {
+      "surface": "vscode",
+      "store": "marketplace",
+      "id": "metu.metu-vscode"
+    },
+    {
+      "surface": "npm",
+      "store": "npm",
+      "id": "@metu/sdk"
+    },
+    {
+      "surface": "windows",
+      "store": "github-releases",
+      "id": "companion-v*"
+    },
+    {
+      "surface": "macos",
+      "store": "github-releases",
+      "id": "companion-v*"
+    },
+    {
+      "surface": "linux",
+      "store": "github-releases",
+      "id": "companion-v*"
+    },
+    {
+      "surface": "ios",
+      "store": "app-store",
+      "id": "ro.metu.app"
+    },
+    {
+      "surface": "android",
+      "store": "play",
+      "id": "ro.metu.app"
+    }
+  ],
   "routes": {
     "manifest": null,
-    "convention": "filesystem app-router",
-    "protectedGlob": ["/app/**"],
-    "deepLinks": []
+    "convention": "filesystem app-router (apps/web/src/app)",
+    "protectedGlob": ["/**"],
+    "deepLinks": ["metu://share"]
   }
 }
