@@ -43,14 +43,14 @@ jobs:
 
       - name: Build and push image
         run: |
-          docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest -f apps/mcp-server/Dockerfile .
-          docker push $IMAGE:${{ github.sha }}
-          docker push $IMAGE:latest
+          docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" -f apps/mcp-server/Dockerfile .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
 
       - name: Deploy to Cloud Run
         run: |
-          gcloud run deploy $SERVICE \
-            --image=$IMAGE:${{ github.sha }} \
-            --region=$REGION \
-            --project=$PROJECT_ID \
+          gcloud run deploy "$SERVICE" \
+            --image="$IMAGE:${{ github.sha }}" \
+            --region="$REGION" \
+            --project="$PROJECT_ID" \
             --quiet

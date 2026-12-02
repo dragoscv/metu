@@ -47,16 +47,16 @@ jobs:
 
       - name: Build and push image
         run: |
-          docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest -f apps/hub/Dockerfile .
-          docker push $IMAGE:${{ github.sha }}
-          docker push $IMAGE:latest
+          docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" -f apps/hub/Dockerfile .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
 
       # Deploy with the image only; service config (VPC connector, secrets,
       # env vars, ingress, SA) is preserved from the existing service.
       - name: Deploy to Cloud Run
         run: |
-          gcloud run deploy $SERVICE \
-            --image=$IMAGE:${{ github.sha }} \
-            --region=$REGION \
-            --project=$PROJECT_ID \
+          gcloud run deploy "$SERVICE" \
+            --image="$IMAGE:${{ github.sha }}" \
+            --region="$REGION" \
+            --project="$PROJECT_ID" \
             --quiet
