@@ -128,7 +128,7 @@ catalog:
   '@google-cloud/speech': ^6.7.0
 
   # Integrations
-  'octokit': ^4.0.3
+  'octokit': ^5.0.5
   'googleapis': ^144.0.0
   'stripe': ^17.5.0
   'telegraf': ^4.16.3
