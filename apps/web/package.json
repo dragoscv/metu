@@ -45,7 +45,7 @@
     "nuqs": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "recharts": "^3.8.1",
+    "recharts": "^3.11.2",
     "sonner": "catalog:",
     "telegraf": "catalog:",
     "web-push": "catalog:",
