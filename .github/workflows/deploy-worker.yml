@@ -13,7 +13,7 @@ permissions:
   contents: read
   id-token: write
 
-# Cancel an in-progress deploy when a newer commit lands — saves Actions
+# Cancel an in-progress deploy when a newer commit lands ΓÇö saves Actions
 # minutes and avoids racing two deploys of the same service.
 concurrency:
   group: deploy-worker-${{ github.ref }}
@@ -45,14 +45,14 @@ jobs:
 
       - name: Build and push image
         run: |
-          docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest -f apps/worker/Dockerfile .
-          docker push $IMAGE:${{ github.sha }}
-          docker push $IMAGE:latest
+          docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" -f apps/worker/Dockerfile .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
 
       - name: Deploy to Cloud Run
         run: |
-          gcloud run deploy $SERVICE \
-            --image=$IMAGE:${{ github.sha }} \
-            --region=$REGION \
-            --project=$PROJECT_ID \
+          gcloud run deploy "$SERVICE" \
+            --image="$IMAGE:${{ github.sha }}" \
+            --region="$REGION" \
+            --project="$PROJECT_ID" \
             --quiet

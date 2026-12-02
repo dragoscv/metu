@@ -5,9 +5,9 @@ name: release-vscode-ext
 # apps/vscode-ext/package.json, skip if the tag already exists.
 #
 # Required repository secret:
-#   VSCE_PAT  — Azure DevOps PAT with "Marketplace > Publish" scope.
+#   VSCE_PAT  ΓÇö Azure DevOps PAT with "Marketplace > Publish" scope.
 # Optional:
-#   OVSX_PAT  — Open VSX PAT (publishes the same .vsix to open-vsx.org).
+#   OVSX_PAT  ΓÇö Open VSX PAT (publishes the same .vsix to open-vsx.org).
 
 on:
   push:
@@ -68,10 +68,10 @@ jobs:
             echo "Forced rebuild requested."
           elif git rev-parse "refs/tags/$TAG" >/dev/null 2>&1; then
             echo "should_release=false" >> "$GITHUB_OUTPUT"
-            echo "Tag $TAG already exists — bump apps/vscode-ext/package.json to publish a new version."
+            echo "Tag $TAG already exists ΓÇö bump apps/vscode-ext/package.json to publish a new version."
           else
             echo "should_release=true" >> "$GITHUB_OUTPUT"
-            echo "Tag $TAG is new — proceeding with release."
+            echo "Tag $TAG is new ΓÇö proceeding with release."
           fi
 
   release:
@@ -101,7 +101,7 @@ jobs:
         run: |
           cd apps/vscode-ext
           VERSION="${{ needs.resolve.outputs.version }}"
-          # vsce derives the filename from package.json — predictable, stable.
+          # vsce derives the filename from package.json ΓÇö predictable, stable.
           pnpm dlx @vscode/vsce@^3.2.1 package --no-dependencies -o "metu-vscode-$VERSION.vsix"
           VSIX="apps/vscode-ext/metu-vscode-$VERSION.vsix"
           test -f "metu-vscode-$VERSION.vsix"
@@ -109,10 +109,12 @@ jobs:
           DIGEST=$(sha256sum "metu-vscode-$VERSION.vsix" | awk '{print $1}')
           echo "$DIGEST  metu-vscode-$VERSION.vsix" > "metu-vscode-$VERSION.vsix.sha256"
           cd ../..
-          echo "vsix=$VSIX" >> "$GITHUB_OUTPUT"
-          echo "sha=$VSIX.sha256" >> "$GITHUB_OUTPUT"
-          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
-          echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
+          {
+            echo "vsix=$VSIX"
+            echo "sha=$VSIX.sha256"
+            echo "size=$SIZE"
+            echo "digest=$DIGEST"
+          } >> "$GITHUB_OUTPUT"
           echo "Built $VSIX ($SIZE bytes, sha256=$DIGEST)"
 
       - name: Publish to Visual Studio Marketplace
@@ -122,7 +124,7 @@ jobs:
         shell: bash
         run: |
           if [[ -z "$VSCE_PAT" ]]; then
-            echo "::warning::VSCE_PAT secret is not set — skipping Marketplace publish."
+            echo "::warning::VSCE_PAT secret is not set ΓÇö skipping Marketplace publish."
             exit 0
           fi
           cd apps/vscode-ext
@@ -138,7 +140,7 @@ jobs:
         shell: bash
         run: |
           if [[ -z "$OVSX_PAT" ]]; then
-            echo "::warning::OVSX_PAT secret is not set — skipping Open VSX publish."
+            echo "::warning::OVSX_PAT secret is not set ΓÇö skipping Open VSX publish."
             exit 0
           fi
           cd apps/vscode-ext

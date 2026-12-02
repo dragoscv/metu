@@ -60,10 +60,10 @@ jobs:
             echo "Forced rebuild requested."
           elif git rev-parse "refs/tags/$TAG" >/dev/null 2>&1; then
             echo "should_release=false" >> "$GITHUB_OUTPUT"
-            echo "Tag $TAG already exists — skipping. Bump apps/browser-ext/manifest.json + package.json to publish a new version."
+            echo "Tag $TAG already exists ΓÇö skipping. Bump apps/browser-ext/manifest.json + package.json to publish a new version."
           else
             echo "should_release=true" >> "$GITHUB_OUTPUT"
-            echo "Tag $TAG is new — proceeding with release."
+            echo "Tag $TAG is new ΓÇö proceeding with release."
           fi
 
   release:
@@ -101,10 +101,12 @@ jobs:
           fi
           SIZE=$(wc -c < "$ZIP" | tr -d ' ')
           DIGEST=$(awk '{print $1}' "$SHA")
-          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
-          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
-          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
-          echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
+          {
+            echo "zip=$ZIP"
+            echo "sha=$SHA"
+            echo "size=$SIZE"
+            echo "digest=$DIGEST"
+          } >> "$GITHUB_OUTPUT"
           echo "Built $ZIP ($SIZE bytes, sha256=$DIGEST)"
 
       - name: Create GitHub Release
@@ -130,7 +132,7 @@ jobs:
             sha256:  ${{ steps.artifacts.outputs.digest }}
             size:    ${{ steps.artifacts.outputs.size }} bytes
             ```
-            The build is deterministic — same source produces the same SHA-256.
+            The build is deterministic ΓÇö same source produces the same SHA-256.
 
             ### Chrome Web Store
             The same zip is uploaded to the WebStore for review. Stable users will receive

@@ -1,0 +1,32 @@
+name: sbom
+
+# Generates a Software Bill of Materials for the whole pnpm workspace with Syft
+# (SPDX JSON) and publishes it as a build artifact, so the composition of a
+# release can be inspected without rebuilding it. Companion to NOTICE, which
+# carries the human-readable licence table derived from `pnpm -r licenses list`.
+#
+# No secrets required. Runs on every push to main and on demand.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sbom:
+    name: generate SBOM (SPDX JSON)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: sbom.spdx.json
+          artifact-name: metu-sbom-spdx.json

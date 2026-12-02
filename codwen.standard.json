@@ -10,6 +10,36 @@
       "by": "Dragos Catalin Vladulescu",
       "at": "2026-11-29",
       "note": "pre-commit < 5 s (staged only), pre-push < 45 s (affected), CI PR < 3 min (warm), CI main < 10 min (cold allowed); see docs/performance.md"
+    },
+    "config.env-docs": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "Every variable the code reads that a developer sets is listed by name in .env.example (grouped, one short comment per block); docs/development.md section 2 ('Environment') tabulates the optional ones with the feature each unlocks, and docs/deployment.md section 3 enumerates the production Vercel environment. Variables set by the platform rather than the developer (Cloud Run PORT; the Cloud SQL quartet INSTANCE_CONNECTION_NAME/DB_USER/DB_PASSWORD/DB_NAME) and harness/CI-only variables are intentionally absent from .env.example."
+    },
+    "product.model-reviewed": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "codwen.platform.json reviewed against the repository on 2026-11-30. metu is a Personal AI OS: a Next.js 16 console (apps/web, filesystem app-router), a Hono WebSocket hub (apps/hub), a Cloud Run worker (apps/worker), an MCP server (apps/mcp-server), a VS Code extension, a Chrome MV3 extension, a Tauri 2 desktop companion (apps/companion) and an Expo mobile app (apps/mobile). Public routes come from the proxy.ts matcher allowlist (/, /sign-in, /docs, /download) and the (app) route group gives the private routes. Identity: a single Google OAuth provider with database sessions (packages/auth/src/config.ts). Roles owner/admin/member from the workspaceRole enum in packages/db/src/schema/workspace.ts. Tenancy is shared-schema on workspace_id. Hosts app.metu.ro and metu.ro and the stores come from docs/deployment.md and the release-*.yml workflows. Sections with no evidence (passkeys, mfa, a tenancy leak test) were left empty rather than invented."
+    },
+    "test.coverage": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "Coverage is deliberately not a gate. The suite is Vitest unit tests in 7 packages (apps/web, apps/hub, packages/ai, packages/auth, packages/core, packages/protocol, packages/sdk), run by `pnpm test` (Turborepo) and in CI (.github/workflows/ci.yml), plus the Playwright smoke pack under apps/web/e2e. No coverage provider is installed and CI does not collect coverage: a line-coverage percentage over the currently unit-testable helpers would measure the trivia rather than the product's risk. To produce it: add @vitest/coverage-v8 and run `vitest run --coverage` (the root vitest.config.ts defines the projects)."
+    },
+    "legal.open-source-posture": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "Open source under MIT. The repository root carries an MIT LICENSE (Copyright (c) 2026 metu) and github.com/dragoscv/metu is public with GitHub reporting the detected licence as MIT; apps/vscode-ext/package.json declares license MIT and is published as the metu VS Code extension. The root package.json is \"private\": true because it is an application monorepo, and its license field is set to MIT to match the LICENSE file. Contributions are accepted under the MIT terms (CONTRIBUTING.md). NOTE: README.md '## License' still reads 'Private. (c) Dragos Catalin Vladulescu', which contradicts the MIT LICENSE; the owner should reconcile that line."
+    },
+    "legal.cookie-consent": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "No consent banner is required, because the surface sets no non-essential storage. The only cookies are the Auth.js session cookie (__Secure-authjs.session-token; httpOnly, SameSite=Lax, Secure in production - strictly necessary) and the functional metu.workspace cookie that pins the active workspace (set in apps/web/src/app/actions/workspace-switch.ts). There is no analytics or third-party tracking (no PostHog/GA/Plausible in the sources). Sentry error monitoring runs with sendDefaultPii:false (apps/web/instrumentation.ts and instrumentation-client.ts) and session replay is OFF by default (gated on NEXT_PUBLIC_SENTRY_REPLAY === '1', with a 0 default sample rate); Sentry sets no cookies."
+    },
+    "release.surfaces": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "The version is named in the root package.json (metu 0.1.0) and independently in each shipped manifest: apps/companion (companion-v<version> tag), apps/browser-ext/manifest.json + package.json (asserted in sync, browser-ext-v<version> tag), apps/vscode-ext (VS Code Marketplace, metu.metu-vscode), apps/mobile/app.json + package.json (Expo EAS), packages/sdk (@metu/sdk on npm, sdk-v<version> tag). CHANGELOG.md records each change (Keep a Changelog). Each surface ships through its own workflow - release-companion.yml, release-browser-ext.yml, release-vscode-ext.yml, release-sdk.yml - and apps/web deploys to Vercel (app.metu.ro) on push to main."
     }
   },
   "reporters": {
