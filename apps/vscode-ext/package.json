@@ -226,7 +226,7 @@
     "publish": "pnpm dlx @vscode/vsce@^3.2.1 publish --no-dependencies"
   },
   "devDependencies": {
-    "@types/vscode": "^1.90.0",
+    "@types/vscode": "^1.146.0",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "@typescript/native": "catalog:"
