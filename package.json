@@ -56,7 +56,7 @@
     "lint-staged": "^15.2.10",
     "prettier-plugin-tailwindcss": "^0.6.9",
     "@commitlint/cli": "^19.6.1",
-    "@commitlint/config-conventional": "^19.6.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^19.5.0"
   },
   "pnpm-audit-notes": {
