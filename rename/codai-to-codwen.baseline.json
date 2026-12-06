@@ -1,0 +1,18 @@
+{
+  "offenders": [
+    ".env.example::Codai",
+    ".env.example::codai",
+    "apps/companion/src/assistant/skills.ts::codai",
+    "apps/web/src/app/(app)/settings/page.tsx::Codai",
+    "apps/web/src/app/api/sdk/v1/companion/image/route.ts::codai",
+    "apps/web/src/app/api/voice/realtime/session/route.ts::codai",
+    "apps/web/src/components/codai-connect.tsx::Codai",
+    "apps/web/src/components/provider-credential-form.tsx::codai",
+    "docs/companion-jarvis-plan.md::codai",
+    "packages/ai/src/models.ts::Codai",
+    "packages/ai/src/models.ts::codai",
+    "packages/core/src/companion-agent/respond.ts::Codai",
+    "packages/presence/src/personas.ts::codai",
+    "packages/voice/src/codai-realtime.ts::codai"
+  ]
+}
