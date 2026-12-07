@@ -56,6 +56,7 @@ jobs:
           AUTH_URL: http://localhost:24890
           ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           NEXT_TELEMETRY_DISABLED: '1'
+      - run: pnpm gate:rename-display
       - run: pnpm turbo run test --concurrency=2
 
   audit:
