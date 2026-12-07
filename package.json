@@ -15,6 +15,7 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
+    "gate:rename-display": "node scripts/ci/check-rename-display.mjs",
     "clean": "turbo run clean && rimraf node_modules .turbo",
     "format": "prettier --write \"**/*.{ts,tsx,md,json,yml}\" --cache",
     "prepare": "husky || true",

@@ -56,6 +56,9 @@ jobs:
           AUTH_URL: http://localhost:24890
           ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           NEXT_TELEMETRY_DISABLED: '1'
+      # The retired brand term must not reappear as display copy anywhere new.
+      # Baseline ratchet: rename/codai-to-codwen.baseline.json may only shrink.
+      - run: pnpm gate:rename-display
       - run: pnpm turbo run test --concurrency=2
 
   audit:
