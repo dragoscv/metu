@@ -7,6 +7,7 @@ import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
+
 const require = createRequire(import.meta.url);
 function cliEntry() {
   const explicit = process.env.CODWEN_STANDARD;
@@ -18,7 +19,11 @@ function cliEntry() {
   } catch {
     /* not installed locally; fall through */
   }
-  const npmRoot = spawnSync('npm', ['root', '-g'], { encoding: 'utf8', shell: true });
+  const npmRoot = spawnSync('npm', ['root', '-g'], {
+    encoding: 'utf8',
+    shell: true,
+    windowsHide: true,
+  });
   if (npmRoot.status === 0) {
     const bin = join(npmRoot.stdout.trim(), '@codwen', 'standard', 'bin', 'codwen.mjs');
     if (existsSync(bin)) return bin;
@@ -36,5 +41,7 @@ if (!entry) {
   console.error('ledger gate: @codwen/standard not found (npm i -g @codwen/standard)');
   process.exit(0);
 }
-const r = spawnSync(process.execPath, [entry, 'track', 'check'], { stdio: 'inherit' });
+const r = spawnSync(process.execPath, [entry, 'track', 'check'], {
+  stdio: 'inherit',
+});
 process.exit(r.status === null ? 0 : r.status);

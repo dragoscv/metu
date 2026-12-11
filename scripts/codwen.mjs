@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
+
 const require = createRequire(import.meta.url);
 function cliEntry() {
   const explicit = process.env.CODWEN_STANDARD;
@@ -17,7 +18,10 @@ function cliEntry() {
   } catch {
     /* not installed locally; fall through */
   }
-  const npmRoot = spawnSync('npm', ['root', '-g'], { encoding: 'utf8', shell: true });
+  const npmRoot = spawnSync('npm', ['root', '-g'], {
+    encoding: 'utf8',
+    shell: true,
+  });
   if (npmRoot.status === 0) {
     const bin = join(npmRoot.stdout.trim(), '@codwen', 'standard', 'bin', 'codwen.mjs');
     if (existsSync(bin)) return bin;
