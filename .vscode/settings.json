@@ -1,12 +1,12 @@
 {
   "typescript.tsdk": "node_modules/typescript/lib",
   "typescript.enablePromptUseWorkspaceTsdk": true,
-  "editor.formatOnSave": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
-  "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
-  "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
-  "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "editor.formatOnSave": false,
+  "editor.defaultFormatter": null,
+  "[typescript]": { "editor.defaultFormatter": null },
+  "[typescriptreact]": { "editor.defaultFormatter": null },
+  "[json]": { "editor.defaultFormatter": null },
+  "[jsonc]": { "editor.defaultFormatter": null },
   "eslint.useFlatConfig": true,
   "eslint.workingDirectories": [{ "pattern": "apps/*" }, { "pattern": "packages/*" }],
   "files.exclude": {
