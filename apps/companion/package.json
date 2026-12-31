@@ -47,6 +47,6 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "typescript": "catalog:",
     "@typescript/native": "catalog:",
-    "vite": "^6.0.5"
+    "vite": "^6.4.6"
   }
 }
