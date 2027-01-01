@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run actionlint
         # Pinned official binary; runs against every workflow under .github/workflows.
         # Picks up .github/actionlint.yml automatically for our self-hosted-runner
